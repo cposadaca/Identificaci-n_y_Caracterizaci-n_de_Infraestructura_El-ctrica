@@ -1,0 +1,34 @@
+# --- Secretos ---
+.env
+.env.*
+!.env.example
+
+# --- Salidas del pipeline (imágenes descargadas = contenido de Google Maps
+# Platform; su redistribución está prohibida por los ToS. No versionar.) ---
+outputs/
+!outputs/.gitkeep
+
+# --- Modelos entrenados (pesos .pt suelen pesar >100MB; usar Git LFS o
+# distribuirlos aparte, p. ej. Releases de GitHub o Google Drive) ---
+*.pt
+*.onnx
+Modelos/
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# --- Cache geoespacial / GEE ---
+cache/
+.config/earthengine/
+
+# --- Sistema / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,14 @@
+# Dependencias obligatorias — el pipeline no arranca sin ellas
+requests>=2.31
+numpy>=1.26
+opencv-python>=4.9
+python-dotenv>=1.0
+
+# Inferencia YOLO (modelos locales .pt) — obligatoria en modo local;
+# sin ella, cada modelo cae a fallback Roboflow API si hay *_MODEL_ID.
+ultralytics>=8.3
+
+# Opcionales — el pipeline detecta su ausencia con try/except y degrada
+# a modo placeholder, no falla:
+osmnx>=1.9          # validación/comparación contra OSM (satellite.py)
+earthengine-api      # NAIP histórico vía Google Earth Engine (opcional, --naip)
