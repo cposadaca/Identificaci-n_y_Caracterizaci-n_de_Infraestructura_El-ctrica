@@ -87,20 +87,31 @@ pip install -r requirements.txt
 2. Completar `.env` con tus credenciales reales (ver detalle de cada variable
    dentro del propio archivo). **Nunca** commitees `.env` — ya está en
    `.gitignore`.
-3. Colocar los pesos entrenados en `Modelos/<Nombre>/best.pt` siguiendo esta
-   estructura (o ajustar las rutas vía las variables `*_MODEL_PATH` en `.env`
-   si preferís otra ubicación):
-   ```
-   Modelos/
-   ├── Satelital/train-2/weights/best.pt
-   ├── PTTv1/best.pt
-   ├── TTPLA_V2-2/best.pt
-   ├── EI/best.pt
-   └── UtilityPoles/best.pt
-   ```
-   Si no tenés alguno de los `.pt`, el pipeline funciona igual con las
-   variables `*_MODEL_ID` (fallback a la API de Roboflow) o, en su ausencia,
-   cae a un modo placeholder basado solo en OSM — no se detiene.
+
+### Descargar los pesos entrenados
+
+Los 5 modelos (`.pt`) no están versionados en este repo (ver `.gitignore`) por su
+tamaño. Descargalos desde
+[Releases → v1.0-modelos](https://github.com/cposadaca/Identificaci-n_y_Caracterizaci-n_de_Infraestructura_El-ctrica/releases/tag/v1.0-modelos)
+y descomprimí `Modelos.zip` en la raíz del repo, de forma que quede:
+
+```
+Modelos/
+├── Satelital/train-2/weights/best.pt
+├── PTTv1/best.pt
+├── TTPLA_V2-2/best.pt
+├── EI/best.pt
+└── UtilityPoles/best.pt
+```
+
+O por línea de comandos:
+```bash
+curl -LO https://github.com/cposadaca/Identificaci-n_y_Caracterizaci-n_de_Infraestructura_El-ctrica/releases/download/v1.0-modelos/Modelos.zip
+```
+
+Si no tenés alguno de los `.pt`, el pipeline funciona igual configurando las
+variables `*_MODEL_ID` en `.env` (fallback a la API de Roboflow) o, en su
+ausencia, cae a un modo placeholder basado solo en OSM — no se detiene.
 
 ## Uso
 
